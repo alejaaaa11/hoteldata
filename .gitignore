@@ -1,0 +1,13 @@
+# Entorno virtual y archivos de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Credenciales locales (NO se suben a GitHub)
+.env
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
