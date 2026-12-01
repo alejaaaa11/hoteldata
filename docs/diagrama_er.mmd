@@ -1,0 +1,92 @@
+erDiagram
+    areas ||--o{ empleados : "tiene"
+    empleados ||--o{ servicios : "presta"
+    clientes ||--o{ telefonos_cliente : "tiene"
+    clientes ||--o{ reservas : "hace"
+    habitaciones ||--o{ reservas : "se reserva en"
+    reservas ||--o{ consumos : "registra"
+    servicios ||--o{ consumos : "se consume en"
+    reservas ||--o{ historial_estado_reserva : "audita"
+    habitaciones ||--o{ historial_precios_habitacion : "audita"
+
+    areas {
+        bigint id_area PK
+        varchar nombre UK
+        text descripcion
+    }
+    empleados {
+        bigint id_empleado PK
+        bigint id_area FK
+        varchar nombres
+        varchar apellidos
+        varchar cargo
+        varchar documento UK
+        boolean activo
+    }
+    clientes {
+        bigint id_cliente PK
+        varchar tipo_documento "CHECK CC CE PA TI"
+        varchar numero_documento UK
+        varchar nombres
+        varchar apellidos
+        varchar email UK
+        varchar direccion
+        timestamptz fecha_registro
+    }
+    telefonos_cliente {
+        bigint id_telefono PK
+        bigint id_cliente FK
+        varchar telefono "UK con id_cliente"
+    }
+    habitaciones {
+        bigint id_habitacion PK
+        varchar numero UK
+        varchar tipo "CHECK"
+        int capacidad "CHECK >= 1"
+        numeric precio_noche "CHECK > 0"
+        varchar estado "CHECK"
+    }
+    servicios {
+        bigint id_servicio PK
+        bigint id_empleado FK
+        varchar nombre UK
+        text detalle
+        numeric costo "CHECK >= 0"
+        boolean activo
+    }
+    reservas {
+        bigint id_reserva PK
+        bigint id_cliente FK
+        bigint id_habitacion FK
+        date fecha_entrada
+        date fecha_salida "CHECK > entrada"
+        timestamptz fecha_creacion
+        varchar estado "CHECK 5 estados"
+        numeric precio_noche_aplicado
+        numeric valor_base "CHECK = precio x noches"
+    }
+    consumos {
+        bigint id_consumo PK
+        bigint id_reserva FK
+        bigint id_servicio FK
+        timestamptz fecha_consumo
+        int cantidad "CHECK > 0"
+        numeric costo_unitario
+        numeric total "generada"
+    }
+    historial_estado_reserva {
+        bigint id_historial PK
+        bigint id_reserva FK
+        varchar estado_anterior
+        varchar estado_nuevo
+        timestamptz fecha_cambio
+        text usuario_bd
+    }
+    historial_precios_habitacion {
+        bigint id_historial_precio PK
+        bigint id_habitacion FK
+        numeric precio_anterior
+        numeric precio_nuevo
+        timestamptz fecha_cambio
+        text usuario_bd
+    }
